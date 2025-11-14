@@ -41,8 +41,7 @@ import org.junit.jupiter.api.Tag;
 @Testcontainers
 @SpringBootTest
 @AutoConfigureMockMvc
-@ActiveProfiles("test")
-//@ActiveProfiles("test")
+@ActiveProfiles("test-container-integration")
 public class TaskControllerIntegrationTest {
 
     // 🔹 Step 1: Define a reusable MySQL container

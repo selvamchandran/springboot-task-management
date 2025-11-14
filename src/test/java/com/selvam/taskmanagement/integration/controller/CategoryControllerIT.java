@@ -32,7 +32,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @Tag("integration")
 @SpringBootTest
 @AutoConfigureMockMvc
-@ActiveProfiles("test-old")
+@ActiveProfiles("test-normal-integration")
 public class CategoryControllerIT {
 
 //    private static final String BASE_URL = "/api/v1/categories";
