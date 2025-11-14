@@ -35,7 +35,6 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @Tag("unit")
-@ActiveProfiles("test-old")
 @ExtendWith(MockitoExtension.class)
 class CategoryServiceImplTest {
 

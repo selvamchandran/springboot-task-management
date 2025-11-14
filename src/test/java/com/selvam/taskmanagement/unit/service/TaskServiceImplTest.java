@@ -36,7 +36,6 @@ import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
 @Tag("unit")
-@ActiveProfiles("test-old")
 class TaskServiceImplTest {
 
     @Mock

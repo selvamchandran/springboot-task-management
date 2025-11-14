@@ -32,7 +32,6 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 @Tag("unit")
-@ActiveProfiles("test-old")
 class AuthServiceImplTest {
 
     @Mock
