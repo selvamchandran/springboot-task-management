@@ -33,7 +33,7 @@ import static org.hamcrest.Matchers.*;
 @Tag("integration")
 @SpringBootTest
 @AutoConfigureMockMvc
-@ActiveProfiles("test-normal-integration")
+@ActiveProfiles("test-normal")
 public class TaskControllerIT {
     @Autowired
     private MockMvc mockMvc;

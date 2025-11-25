@@ -36,7 +36,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @Tag("integration")
 @SpringBootTest
 @AutoConfigureMockMvc
-@ActiveProfiles("test-normal-integration")
+@ActiveProfiles("test-normal")
 public class AuthControllerIT {
     @Autowired
     private MockMvc mockMvc;
