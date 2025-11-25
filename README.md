@@ -12,7 +12,7 @@ A secure, full-featured **Task Management REST API** built with **Spring Boot 3*
 ✅ Comprehensive Error Handling with Custom Exceptions  
 ✅ Swagger UI Documentation  
 ✅ Dockerized for easy deployment  
-✅ Unit Tests & Integration Tests with Testcontainers
+✅ Unit Tests & Integration Tests with Test containers
 
 **🧰 Tech Stack**
 
@@ -59,9 +59,9 @@ src/
 
 │ ├─ application-prod.properties
 
-│ ├─ application-test.properties
+│ ├─ application-test-container.properties
 
-│ └─ application-test-old.properties
+│ └─ application-test-normal.properties
 
 ├─ test/
 
@@ -117,28 +117,38 @@ mvn test -Punit
 
 **Run Integration Tests (with Testcontainers)**
 
+Note : Make sure to run the Docker Desktop before running the testcontainer integration tests.
+
 mvn verify -Pintegration
 
 **Generate Reports**
 
-mvn surefire-report:report
+mvn clean verify site
 
-mvn failsafe:report
+You can see the reports for unit tests inside target/site folder as surefire.html and reports for integration tests inside target/site folder as failsafe.html.
+You can see them both target/site folder as project-reports.html
 
 **🧾 API Endpoints**
 
-| **Method** | **Endpoint**            | **Description** |
-| --- |-------------------------| --- |
-| **POST** | /api/v1/auth/register   | Register new user |
-| **POST** | /api/v1/auth/login      | Login and get tokens |
-| **POST** | /api/v1/auth/refresh    | Refresh access token |
-| **GET** | /api/v1/tasks           | Get all tasks (paginated) |
-| **POST** | /api/v1/tasks           | Create new task |
-| **PUT** | /api/v1/tasks/{id}      | Update task |
-| **DELETE** | /api/v1/tasks/{id}      | Delete task |
-| **GET** | /api/v1/categories      | List all categories |
-| **POST** | /api/v1/categories      | Create category |
-| **DELETE** | /api/v1/categories/{id} | Delete category |
+| **Method** | **Endpoint**                         | **Description**                    |
+|------------|--------------------------------------|------------------------------------|
+| **POST**   | /api/v1/auth/register                | Register new user                  |
+| **POST**   | /api/v1/auth/login                   | Login and get tokens               |
+| **POST**   | /api/v1/auth/refresh                 | Refresh access token               |
+| **GET**    | /api/v1/tasks                        | Get all tasks (paginated & sorted) |
+| **GET**    | /api/v1/tasks/{id}                   | Get a task by id                   |
+| **GET**    | /api/v1/tasks/status/{status}        | Filter tasks by status             |
+| **GET**    | /api/v1/tasks/stats                  | Get task statistics                |
+| **GET**    | /api/v1/tasks/search                 | Search tasks by keyword            |
+| **GET**    | /api/v1/tasks/due-date               | Filter tasks by due date range     |
+| **GET**    | /api/v1/tasks/created-date           | Get tasks by created date range    |
+| **POST**   | /api/v1/tasks/add                    | Create new task                    |
+| **PUT**    | /api/v1/tasks/update/{id}            | Update task                        |
+| **PATCH**  | /api/v1/tasks/update/{taskId}/status | Update only task status            |
+| **DELETE** | /api/v1/tasks/{id}                   | Delete task                        |
+| **GET**    | /api/v1/categories                   | List all categories                |
+| **POST**   | /api/v1/categories                   | Create category                    |
+| **DELETE** | /api/v1/categories/{id}              | Delete category                    |
 
 **🔐 Authentication Flow**
 
@@ -149,11 +159,12 @@ mvn failsafe:report
 
 **🧩 Profiles**
 
-| **Profile** | **Description** |
-| --- | --- |
-| **dev** | Local development (MySQL, debug logs) |
-| **test** | Integration tests with Testcontainers |
-| **prod** | Production / Docker (env-based secrets) |
+| **Profile**        | **Description**                                |
+|--------------------|------------------------------------------------|
+| **dev**            | Local development (MySQL, debug logs)          |
+| **test-container** | Integration tests with Test containers         |
+| **test-normal**    | Integration tests with In Memory Database (h2) |
+| **prod**           | Production / Docker (env-based secrets)        |
 
 Activate profile:
 
@@ -215,6 +226,10 @@ DB_PASSWORD: \${DB_PASSWORD}
 
 JWT_SECRET: \${JWT_SECRET}
 
+JWT_ACCESS_EXPIRATION : ${JWT_ACCESS_EXPIRATION}
+
+JWT_REFRESH_EXPIRATION : ${JWT_REFRESH_EXPIRATION}
+
 ports:
 
 \- "8080:8080"
@@ -232,7 +247,7 @@ db_data:
 
 **🏆 Author**
 
-👤 **Your Name**  
+👤 **Selvam C**  
 📧 \[<selvam.v.chandran@gmail.com>\]  
-🔗 LinkedIn Profile  
-💻 GitHub Profile
+🔗 [**LinkedIn Profile**](https://www.linkedin.com/in/selvamc/)  
+💻 [**GitHub Profile**](https://github.com/selvamchandran/)
