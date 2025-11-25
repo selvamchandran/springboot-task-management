@@ -13,6 +13,9 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
@@ -24,14 +27,23 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 @Testcontainers
-@ActiveProfiles("test-container-integration")
+@ActiveProfiles("test-container")
 class AuthControllerIntegrationTest {
 
+    // 🔹 Step 1: Define a reusable MySQL container
     @Container
     static MySQLContainer<?> mysql = new MySQLContainer<>("mysql:8.0")
             .withDatabaseName("testdb")
-            .withUsername("test")
-            .withPassword("test");
+            .withUsername("testuser")
+            .withPassword("testpass");
+
+    // 🔹 Step 2: Dynamically override Spring datasource properties
+    @DynamicPropertySource
+    static void configureProperties(DynamicPropertyRegistry registry) {
+        registry.add("spring.datasource.url", mysql::getJdbcUrl);
+        registry.add("spring.datasource.username", mysql::getUsername);
+        registry.add("spring.datasource.password", mysql::getPassword);
+    }
 
     @Autowired
     private MockMvc mockMvc;
@@ -46,9 +58,7 @@ class AuthControllerIntegrationTest {
 
     @BeforeEach
     void setUp() {
-        System.setProperty("DB_URL", mysql.getJdbcUrl());
-        System.setProperty("DB_USERNAME", mysql.getUsername());
-        System.setProperty("DB_PASSWORD", mysql.getPassword());
+
     }
 
     @Test

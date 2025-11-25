@@ -41,7 +41,7 @@ import org.junit.jupiter.api.Tag;
 @Testcontainers
 @SpringBootTest
 @AutoConfigureMockMvc
-@ActiveProfiles("test-container-integration")
+@ActiveProfiles("test-container")
 public class TaskControllerIntegrationTest {
 
     // 🔹 Step 1: Define a reusable MySQL container
@@ -59,18 +59,6 @@ public class TaskControllerIntegrationTest {
         registry.add("spring.datasource.password", mysql::getPassword);
     }
 
-    /*@Autowired
-    private MockMvc mockMvc;
-
-    @Value("${api.prefix}/tasks")
-    private String tasksURL;
-
-    @Test
-    void testGetAllTasks_ShouldReturn200() throws Exception {
-        mockMvc.perform(get("/" + tasksURL))
-                .andExpect(status().isOk());
-    }
-*/
     @Autowired
     private MockMvc mockMvc;
 
