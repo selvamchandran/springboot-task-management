@@ -151,8 +151,14 @@
 
     <build>
         <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-site-plugin</artifactId>
+                <version>3.12.1</version>
+            </plugin>
+
             <!-- https://mvnrepository.com/artifact/org.apache.maven.plugins/maven-surefire-plugin -->
-            <!-- Unit Tests: Runs tests matching *Test.java -->
+            <!-- Unit Tests: Runs tests matching *ImplTest.java -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
@@ -161,12 +167,12 @@
                     <useFile>true</useFile>
                     <encoding>UTF-8</encoding>
                     <includes>
-                        <include>**/*Test.java</include>
+                        <include>**/*ImplTest.java</include>
                     </includes>
                 </configuration>
             </plugin>
 
-            <!-- Integration Tests: Runs tests matching *IT.java -->
+            <!-- Integration Tests: Runs tests matching *IT.java and *IntegrationTest.java-->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-failsafe-plugin</artifactId>
@@ -182,20 +188,10 @@
                 <configuration>
                     <includes>
                         <include>**/*IT.java</include>
+                        <include>**/*IntegrationTest.java</include>
                     </includes>
                 </configuration>
             </plugin>
-
-            <!-- Optional: For HTML reports -->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-surefire-report-plugin</artifactId>
-                <version>3.1.2</version>
-                <configuration>
-                    <outputName>test-report</outputName>
-                </configuration>
-            </plugin>
-
 
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -224,6 +220,44 @@
         </plugins>
     </build>
 
+<!--    Reporting -->
+    <reporting>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-project-info-reports-plugin</artifactId>
+                <version>3.9.0</version>
+                <reportSets>
+                    <reportSet>
+                        <reports>
+                        </reports>
+                    </reportSet>
+                </reportSets>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-report-plugin</artifactId>
+                <version>3.5.4</version>
+                <reportSets>
+                    <reportSet>
+                        <id>unit-tests</id>
+                        <reports>
+                            <report>report-only</report>
+                        </reports>
+                    </reportSet>
+
+                    <reportSet>
+                        <id>integration-tests</id>
+                        <reports>
+                            <report>failsafe-report-only</report>
+                        </reports>
+                    </reportSet>
+                </reportSets>
+            </plugin>
+        </plugins>
+    </reporting>
+
     <profiles>
         <!-- Profile for UNIT TESTS -->
         <profile>
@@ -236,10 +270,11 @@
                         <version>3.5.4</version>
                         <configuration>
                             <includes>
-                                <include>**/*Test.java</include>
+                                <include>**/*ImplTest.java</include>
                             </includes>
                             <excludes>
                                 <exclude>**/*IT.java</exclude>
+                                <exclude>**/*IntegrationTest.java</exclude>
                             </excludes>
                         </configuration>
                     </plugin>
@@ -267,6 +302,7 @@
                         <configuration>
                             <includes>
                                 <include>**/*IT.java</include>
+                                <include>**/*IntegrationTest.java</include>
                             </includes>
                         </configuration>
                     </plugin>
